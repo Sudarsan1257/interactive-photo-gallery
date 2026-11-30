@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interactive Photo Gallery</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            background-color: #f2f2f2;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        h2 {
+            color: #555;
+        }
+
+        #display {
+            margin: 20px auto;
+            width: 80%;
+            max-width: 600px;
+            min-height: 350px;
+            background-color: white;
+            border: 3px solid #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        #featured-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+        }
+
+        #image-caption {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        figure {
+            margin: 0;
+            width: 180px;
+            padding: 8px;
+            background-color: white;
+            border: 2px solid #aaa;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        figure img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        figcaption {
+            padding: 5px;
+        }
+
+        figure:focus {
+            outline: 4px solid #005fcc;
+            outline-offset: 3px;
+        }
+
+        figure:hover {
+            border-color: #005fcc;
+        }
+    </style>
+
+</head>
+
+<body onload="addTabFocus()">
+<main>
+    <h1>Interactive Photo Gallery</h1>
+
+    <h2>Explore Beautiful Nature Photography</h2>
+
+    <p>
+        Move your mouse over an image or use the keyboard
+        to explore the gallery.
+    </p>
+
+    <div id="display">
+
+        <img
+            id="featured-image"
+            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"
+            alt="Beautiful green mountain landscape">
+
+        <p id="image-caption">
+            Welcome to My Photo Gallery
+        </p>
+
+    </div>
+
+    <div class="gallery">
+
+        <figure>
+            <img
+                src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500"
+                alt="Green mountain landscape under a blue sky">
+            <figcaption>Mountain</figcaption>
+        </figure>
+
+        <figure>
+            <img
+                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500"
+                alt="Beautiful tropical beach with clear blue water">
+            <figcaption>Beach</figcaption>
+        </figure>
+
+        <figure>
+            <img
+                src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=500"
+                alt="Green forest with tall trees">
+            <figcaption>Forest</figcaption>
+        </figure>
+
+        <figure>
+            <img
+                src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=500"
+                alt="Waterfall flowing through a green landscape">
+            <figcaption>Waterfall</figcaption>
+        </figure>
+
+        <figure>
+            <img
+                src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=500"
+                alt="Peaceful lake surrounded by mountains">
+            <figcaption>Lake</figcaption>
+        </figure>
+
+        <figure>
+            <img
+                src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=500"
+                alt="Golden sunrise over a beautiful landscape">
+            <figcaption>Sunrise</figcaption>
+        </figure>
+
+    </div>
+</main>
+    <script>
+
+        // Function to display the selected image
+        function upDate(previewPic) {
+
+            console.log("Mouse or keyboard event triggered");
+
+            document.getElementById("featured-image").src =
+                previewPic.querySelector("img").src;
+
+            document.getElementById("featured-image").alt =
+                previewPic.querySelector("img").alt;
+
+            document.getElementById("image-caption").innerHTML =
+                previewPic.querySelector("figcaption").innerHTML;
+
+        }
+
+        // Function to restore the original image
+        function undo() {
+
+            document.getElementById("featured-image").src =
+                "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800";
+
+            document.getElementById("featured-image").alt =
+                "Beautiful green mountain landscape";
+
+            document.getElementById("image-caption").innerHTML =
+                "Welcome to My Photo Gallery";
+
+        }
+
+        // Function to add keyboard accessibility
+        function addTabFocus() {
+
+            console.log("Page loaded - Adding tabindex attributes");
+
+            var figures = document.querySelectorAll("figure");
+
+            for (var i = 0; i < figures.length; i++) {
+
+                figures[i].setAttribute("tabindex", "0");
+
+                figures[i].addEventListener("mouseover", function() {
+                    upDate(this);
+                });
+
+                figures[i].addEventListener("mouseleave", function() {
+                    undo();
+                });
+
+                figures[i].addEventListener("focus", function() {
+                    upDate(this);
+                });
+
+                figures[i].addEventListener("blur", function() {
+                    undo();
+                });
+
+            }
+
+            console.log("Tabindex successfully added to all figures");
+
+        }
+
+    </script>
+
+</body>
+</html>
